@@ -78,3 +78,34 @@ http://localhost:8080
 
 Nota: se esiste già un container con lo stesso nome,
 è necessario arrestarlo e rimuoverlo prima dell'avvio.
+## Pubblicazione su Docker Hub
+
+L'immagine Docker è stata pubblicata nel repository pubblico:
+
+https://hub.docker.com/r/lamere10/mio-webserver
+
+### Download dell'immagine
+
+```bash
+docker pull lamere10/mio-webserver:v2
+```
+
+### Avvio del container di test
+
+```bash
+docker run -d --name test-webserver -p 127.0.0.1:8081:80 lamere10/mio-webserver:v2
+```
+
+### Verifica del funzionamento
+
+Aprire il browser all'indirizzo:
+
+http://localhost:8081
+
+Il test è stato eseguito con successo sulla stessa macchina utilizzando un secondo container.
+
+La pagina dinamica mostra un modulo di login e un messaggio di benvenuto personalizzato. L'autenticazione è simulata tramite JavaScript.
+
+Il comando `docker ps` conferma che entrambi i container sono attivi sulle porte 8080 e 8081.
+
+Il test su un computer di un collega resta da effettuare.
